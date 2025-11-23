@@ -21,7 +21,7 @@ df.columns = [c.strip().lower().replace(" ", "_") for c in df.columns]
 
 # Identify event columns (e.g. 2026tuis, 2026tuis4)
 event_cols = [c for c in df.columns if "2026" in c]
-event_map = {c: ("Istanbul Regional" if "tuis4" not in c else "Yeditepe Regional") for c in event_cols}
+event_map = {c: ("Windsor" if "onwat" not in c else "Waterloo") for c in event_cols}
 
 # Convert relevant columns to numeric
 for col in ["epa_auto_points", "epa_teleop_points", "epa_endgame_points", "epa_total_points", "opr_first_event"]:

@@ -26,3 +26,9 @@ This project collects and analyzes data for FRC teams participating in the 2026 
 ## Notes
 - Ensure list_of_teams.csv is populated with the correct team numbers and event codes.
 - Replace "YOUR_TBA_API_KEY_HERE" in collect_data.py with your TBA API key.
+
+
+# keys.json
+{
+    "tba_key": "Your TBA API key goes here."
+}

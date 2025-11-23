@@ -5,8 +5,11 @@ import statbotics
 sb = statbotics.Statbotics()
 
 # Blue Alliance API
-TBA_API_KEY = "YOUR_TBA_API_KEY_HERE"
+from json import load
 TBA_BASE_URL = "https://www.thebluealliance.com/api/v3"
+with open("keys.json") as f:
+    keys = load(f)
+    TBA_API_KEY = keys.get("tba_key")
 
 import requests
 # Fetch data for the same team using TBA
@@ -68,14 +71,14 @@ teams_df['pre_champs_stats'] = pre_champs_stats
 teams_df['max_stats'] = max_stats
 
 # Add binary columns for event codes
-teams_df['2026tuis'] = (teams_df['event_code'] == '2026tuis').astype(int)
-teams_df['2026tuis4'] = (teams_df['event_code'] == '2026tuis4').astype(int)
+teams_df['2026onwat'] = (teams_df['event_code'] == '2026onwat').astype(int)
+teams_df['2026onwin'] = (teams_df['event_code'] == '2026onwin').astype(int)
 
 # Drop the original event_code column
 teams_df.drop(columns=['event_code'], inplace=True)
 
 # Merge duplicate team_nr entries by summing only the binary columns
-binary_columns = ['2026tuis', '2026tuis4']
+binary_columns = ['2026onwat', '2026onwin']
 teams_df = teams_df.groupby('team_nr', as_index=False).agg(
     {**{col: 'sum' for col in binary_columns}, **{col: 'first' for col in teams_df.columns if col not in binary_columns + ['team_nr']}}
 )
